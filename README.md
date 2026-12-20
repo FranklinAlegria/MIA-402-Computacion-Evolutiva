@@ -4,18 +4,18 @@
 **Asignatura:** MAE-IA: Computación Evolutiva (2026-2) | **Docente:** Dr. Yván Jesús Túpac Valdivia  
 **Autores (Grupo 2):** Amit Roy Flores Rivera, Franklin Enrique Alegría Barboza, José Luis Espinoza Chamaya, Raquel Medianero Huari, Yasmín Mariela Urrego Montoya
 
-![Gemelo Digital 3D en MuJoCo del Brazo Robótico de 3 GDL](Computacion%20Evolutiva/figuras_ce/fig_estados_3d_enceste.png)
+![Gemelo Digital 3D en MuJoCo del Brazo Robótico de 3 GDL](src/computacion_evolutiva/figuras_ce/fig_estados_3d_enceste.png)
 
 ---
 
 ## 📄 Entregables Oficiales del Trabajo Final (Acceso Directo)
 
 * 📘 **Manuscrito Final Completo en PDF (Versión Definitiva 20/20 con Protocolo de 30 Semillas y Test de Wilcoxon-Holm):**  
-  👉 [**`MAE-IA_Trabajo_Final_Computacion_Evolutiva_Grupo2_v2_20de20.pdf`**](MAE-IA_Trabajo_Final_Computacion_Evolutiva_Grupo2_v2_20de20.pdf)
-* 📑 **Código Fuente LaTeX del Manuscrito:** [`MAE-IA_Trabajo_Final_Computacion_Evolutiva_Grupo2.tex`](MAE-IA_Trabajo_Final_Computacion_Evolutiva_Grupo2.tex)
-* 📊 **Informe Técnico en Markdown:** [`INFORME_FINAL_COMPUTACION_EVOLUTIVA_ROBOT_3DOF.md`](INFORME_FINAL_COMPUTACION_EVOLUTIVA_ROBOT_3DOF.md)
-* 🧬 **Suite Experimental Base (Modo Tesis 480 evals + Sensibilidad $S_1\dots S_9$ + Benchmark 7 Paradigmas):** [`Computacion Evolutiva/ejecutar_estudio_completo_ce.py`](Computacion%20Evolutiva/ejecutar_estudio_completo_ce.py)
-* 🛡️ **Suite de Confrontación en Gemelo MuJoCo 3D Hostil ($N=30$ Semillas + Reparametrización Modal Tri-Objetivo + Gain-Scheduling + Sustituto RBF + Wilcoxon-Holm):** [`Computacion Evolutiva/Mejoras/confrontacion_definitiva_mujoco_30semillas.py`](Computacion%20Evolutiva/Mejoras/confrontacion_definitiva_mujoco_30semillas.py)
+  `MAE-IA_Trabajo_Final_Computacion_Evolutiva_Grupo2_v2_20de20.pdf` (no incluido en este repositorio)
+* 📑 **Código Fuente LaTeX del Manuscrito:** `MAE-IA_Trabajo_Final_Computacion_Evolutiva_Grupo2.tex` (no incluido en este repositorio)
+* 📊 **Informe Técnico en Markdown:** [`INFORME_FINAL_COMPUTACION_EVOLUTIVA_ROBOT_3DOF.md`](docs/INFORME_FINAL_COMPUTACION_EVOLUTIVA_ROBOT_3DOF.md)
+* 🧬 **Suite Experimental Base (Modo Tesis 480 evals + Sensibilidad $S_1\dots S_9$ + Benchmark 7 Paradigmas):** [`src/computacion_evolutiva/ejecutar_estudio_completo_ce.py`](src/computacion_evolutiva/ejecutar_estudio_completo_ce.py)
+* 🛡️ **Suite de Confrontación en Gemelo MuJoCo 3D Hostil ($N=30$ Semillas + Reparametrización Modal Tri-Objetivo + Gain-Scheduling + Sustituto RBF + Wilcoxon-Holm):** [`src/computacion_evolutiva/Mejoras/confrontacion_definitiva_mujoco_30semillas.py`](src/computacion_evolutiva/Mejoras/confrontacion_definitiva_mujoco_30semillas.py)
 
 ---
 
@@ -26,11 +26,12 @@ El repositorio incluye un **Laboratorio Interactivo 3D en tiempo real (`main.py`
 ### Opción 1: Doble clic (Windows)
 Haz doble clic sobre el archivo:
 ```bat
-LANZAR_SIMULADOR_MUJOCO_NSGA2.bat
+src\LANZAR_SIMULADOR_MUJOCO_NSGA2.bat
 ```
 
 ### Opción 2: Desde terminal PowerShell / CMD
 ```powershell
+cd src
 .venv\Scripts\python.exe main.py --controller EVO
 ```
 
@@ -45,16 +46,16 @@ LANZAR_SIMULADOR_MUJOCO_NSGA2.bat
 ## 📈 Resultados Principales de Computación Evolutiva
 
 ### 1. Frente de Pareto Bi-Objetivo (Modo Tesis: $N_{\text{pop}}=24, G=20$, 1,920 Simulaciones MuJoCo)
-![Frente de Pareto NSGA-II](Computacion%20Evolutiva/figuras_ce/fig_ce_01_frente_pareto.png)
+![Frente de Pareto NSGA-II](src/computacion_evolutiva/figuras_ce/fig_ce_01_frente_pareto.png)
 
 ### 2. Dinámica de Convergencia Generacional e Hipervolumen Dominado $HV(g)$
-![Convergencia Generacional](Computacion%20Evolutiva/figuras_ce/fig_ce_02_convergencia_generacional.png)
+![Convergencia Generacional](src/computacion_evolutiva/figuras_ce/fig_ce_02_convergencia_generacional.png)
 
 ### 3. Estudio de Sensibilidad ($S_1 \dots S_9$) y Benchmark contra DE, CMA-ES, Nelder-Mead y Monte Carlo
-![Sensibilidad y Comparación](Computacion%20Evolutiva/figuras_ce/fig_ce_03_sensibilidad_y_comparacion.png)
+![Sensibilidad y Comparación](src/computacion_evolutiva/figuras_ce/fig_ce_03_sensibilidad_y_comparacion.png)
 
 ### 4. Confrontación en Gemelo Digital 3D MuJoCo Hostil ($N=30$ Semillas Independientes, Ruido de Encoder $\sigma_q=0.002\text{ rad}$, Retardo $10\text{ ms}$, Reparametrización Modal Tri-Objetivo y Test de Wilcoxon-Holm)
-![Confrontación 30 Semillas en MuJoCo Hostil](Computacion%20Evolutiva/figuras_ce/fig_ce_05_confrontacion_hostil_30semillas.png)
+![Confrontación 30 Semillas en MuJoCo Hostil](src/computacion_evolutiva/figuras_ce/fig_ce_05_confrontacion_hostil_30semillas.png)
 
 | Controlador Evaluado ($N = 30$ Semillas CRN) | $f_1^{\text{rob}}$ Mediana (IQR) [mm] ($\downarrow$) | $f_2^{\text{rob}}$ Mediana (IQR) [$\text{N}^2\text{m}^2\text{s}$] ($\downarrow$) | $f_3^{\text{rob}}$ Chattering Med. (IQR) [$\text{N}^2\text{m}^2/\text{s}$] ($\downarrow$) | Rango Friedman $f_1$ | Rango Friedman $f_3$ | $p_{\text{Holm}}$ ($f_1$) vs. C1 Base | $p_{\text{Holm}}$ ($f_3$) vs. C2 Ideal |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -65,3 +66,19 @@ LANZAR_SIMULADOR_MUJOCO_NSGA2.bat
 | **C5: NSGA-II Gain-Sched + RBF + Memético** ($D=12$) | $11.364\ (0.172)$ | $0.4409\ (0.0040)$ | **$1.922\ (0.289)$** | $3.50$ | **$1.00$** | $7.45 \times 10^{-9}$ | $7.45 \times 10^{-9}$ |
 
 * **Test Omnibus de Friedman ($N=30, k=5$):** Precisión $f_1$: $\chi^2_F = 114.00, p = 1.02 \times 10^{-23}$. Chattering $f_3$: $\chi^2_F = 114.96, p = 6.36 \times 10^{-24}$.
+
+---
+
+## 📁 Estructura del repositorio
+
+```text
+├── src/                              # Código ejecutable (todo corre desde esta carpeta)
+│   ├── main.py, evaluar_controladores.py, optimizar_ctc_nsga2.py, generar_figuras_y_reporte.py
+│   ├── robot_ia/  models/  tests/  results/  requirements.txt
+│   ├── LANZAR_SIMULADOR_MUJOCO_NSGA2.bat
+│   └── computacion_evolutiva/        # Estudio de CE: scripts, figuras, resultados y suite MATLAB (Mejoras/)
+├── docs/                             # Informe técnico y enunciado del trabajo final
+└── entregas/
+    ├── 2026-11_parcial/              # Exposición parcial (15/11/2026)
+    └── 2026-12_final/                # Trabajo final (en desarrollo)
+```
